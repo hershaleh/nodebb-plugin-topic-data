@@ -1,5 +1,8 @@
 # NodeBB Plugin - Topic Data
 
+[![npm version](https://img.shields.io/npm/v/nodebb-plugin-topic-data)](https://www.npmjs.com/package/nodebb-plugin-topic-data)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Advanced topic activity data for NodeBB.
 
 Topic Data adds detailed activity information to NodeBB topics. It allows users and administrators to see who viewed a topic, who follows it, who contributed to it, and who upvoted the topic's first post.
