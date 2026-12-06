@@ -103,32 +103,6 @@ Guest tracking uses a hash derived from the visitor's IP address, User-Agent, an
 
 Basic bot filtering is performed using User-Agent information.
 
-## Administration
-
-The administration page provides configuration options for the plugin.
-
-### General Settings
-
-Configure the plugin's general behavior and permissions.
-
-### Viewer Settings
-
-Configure viewer tracking, guest counting, visibility, retention, excluded groups, and the maximum number of records.
-
-### Follower Settings
-
-Configure follower list visibility, privacy, category and group restrictions, and display behavior.
-
-### Author Settings
-
-Configure author list visibility, category and group restrictions, and display behavior.
-
-### Cache
-
-Optional in-memory caching is available and disabled by default.
-
-The cache duration can be configured between 5 and 600 seconds.
-
 ## Historical Data Import
 
 The plugin can import some historical reading information from NodeBB's existing read-tracking data.
@@ -220,3 +194,29 @@ The plugin can then be activated through the NodeBB administration panel.
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for the complete license text.
+
+## Administration
+
+The administration page provides configuration options for the plugin.
+
+### General Settings
+
+Configure the plugin's general behavior and permissions.
+
+### Viewer Settings
+
+Configure viewer tracking, guest counting, visibility, retention, excluded groups, and the maximum number of records.
+
+### Follower Settings
+
+Configure follower list visibility, privacy, category and group restrictions, and display behavior.
+
+### Author Settings
+
+Configure author list visibility, category and group restrictions, and display behavior.
+
+### Cache
+
+Optional in-memory caching is available and disabled by default.
+
+The cache duration can be configured between 5 and 600 seconds.
