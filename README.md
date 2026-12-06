@@ -53,7 +53,7 @@ Easier access to poll voting information from topic lists.
 
 ---
 
-## 🖥️ User Interface
+## User Interface
 
 The data interface is designed to be convenient, responsive, and naturally integrated into the forum.
 
@@ -227,7 +227,7 @@ When a user is deleted from NodeBB, the plugin also removes the associated viewi
 
 ---
 
-## 📦 Installation
+## Installation
 
 ### Install Directly from GitHub
 
