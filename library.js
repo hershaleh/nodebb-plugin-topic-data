@@ -161,13 +161,16 @@ function getStrings(lang) {
 	return Object.assign({}, langData['en-GB'], key ? langData[key] : {});
 }
 
-async function getLang(uid) {
+async function getLang(uid, res) {
 	try {
-		if (uid > 0) {
-			const st = await user.getSettings(uid);
-			if (st && st.userLang) {
-				return st.userLang;
-			}
+		const config = res && res.locals && res.locals.config
+			? res.locals.config
+			: await user.getSettings(uid);
+		const lang = res && res.locals && res.locals.isAdminPage
+			? config.acpLang
+			: config.userLang;
+		if (lang) {
+			return lang;
 		}
 	} catch (e) { /* fall back to the forum default */ }
 	return meta.config.defaultLang || 'en-GB';
@@ -826,7 +829,7 @@ async function clearRoute(req, res) {
 
 async function renderAdminPage(req, res) {
 	const s = await getSettings(true);
-	const all = getStrings(await getLang(req.uid));
+	const all = getStrings(await getLang(req.uid, res));
 	const strs = {};
 	Object.keys(all).forEach((k) => { strs[k.replace(/\./g, '_')] = all[k]; });
 	strs.admin_notice = (all['admin.notice'] || '').replace('%1', new Date(sinceTs || Date.now()).toISOString().slice(0, 10));
