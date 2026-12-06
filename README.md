@@ -75,6 +75,19 @@ Additional interface features include:
 - Display user cards on hover.
 - Support configurable CSS selectors for topic counters.
 
+
+## Screenshots
+
+The following screenshots show parts of the Topic Data interface.
+
+![Topic Data interface](screenshots/webshot-export-2026-12-06T03-58-06.png)
+
+![Topic Data interface](screenshots/webshot-export-2026-12-06T03-59-11.png)
+
+![Topic Data interface](screenshots/%D7%A6%D7%99%D7%9C%D7%95%D7%9D%20%D7%9E%D7%A1%D7%9A%202026-12-06%20054031.png)
+
+![Topic Data interface](screenshots/%D7%A6%D7%99%D7%9C%D7%95%D7%9D%20%D7%9E%D7%A1%D7%9A%202026-12-06%20055216.png)
+
 ## Privacy and Permissions
 
 The plugin includes privacy and access controls for viewer and follower information.
