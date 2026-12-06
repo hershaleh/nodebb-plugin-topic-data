@@ -1,235 +1,159 @@
-# NodeBB Plugin – Topic Data
+# NodeBB Plugin - Topic Data
 
-**Advanced topic activity data for NodeBB**
+Advanced topic activity data for NodeBB.
 
-An advanced plugin for displaying activity data and user information for every topic in a NodeBB forum.
+Topic Data is a plugin that adds detailed activity information to NodeBB topics. It allows users and administrators to see who viewed a topic, who follows it, who contributed to it, and provides improved access to post upvote information.
 
-The plugin lets you see who viewed a topic, who follows it, who contributed to it, and enhances the way poll results are accessed and displayed.
+## Features
 
----
+### Topic Viewers
 
-# Features
+See who has viewed a topic.
 
-## Who Viewed the Topic?
-
-Track users who have viewed each topic and display their viewing activity.
-
-- Display a list of users who viewed the topic.
-- Open the list by clicking the view counter, both on the topic page and in topic lists.
-- Display the number of visits recorded for each user.
-- Display the user's most recent visit.
+- View a list of users who visited a topic.
+- Display the viewer count on topic pages and topic lists.
+- Show the number of visits made by each user.
+- Display each user's most recent visit.
 - Track guests separately from registered users.
-- Prevent repeated visit counting within the time window configured in NodeBB.
-- Restrict data collection and visibility by categories and user groups.
-- Exclude specific user groups from view tracking.
+- Prevent repeated visits from being counted within NodeBB's configured view tracking interval.
+- Configure visibility by category and user group.
+- Exclude selected user groups from tracking.
+- Configure data retention and maximum viewer records.
 
-### Who Follows the Topic?
+### Topic Followers
 
-Display users who follow each topic.
+See who follows a topic.
 
-- Open the followers list by clicking the follower counter.
-- Display user information.
-- Support hiding users and displaying placeholders for hidden users.
-- Dedicated privacy and access-control settings.
-- Enable or disable this feature independently of the other data lists.
+- Display a list of users following a topic.
+- Show user information and profile details.
+- Configure visibility and privacy options.
+- Allow users to hide themselves from the list.
+- Support hidden entries and placeholders.
+- Configure access permissions.
+- Disabled by default.
 
-This feature is disabled by default and can be enabled through the Admin Control Panel.
+### Topic Authors
 
-### Who Posted in the Topic?
+See who has contributed to a topic.
 
-Display users who have contributed to a topic.
+- Display a list of users who posted in the topic.
+- Show the number of posts written by each user.
+- Sort authors alphabetically.
+- Configure visibility by category and user group.
 
-- List all users who posted in the topic.
-- Display the number of posts written by each user.
-- Sort the list by username.
-- Restrict list visibility by categories and user groups.
+### Post Upvotes
 
-### Improved Poll Vote Viewing
+Improved access to information about positive votes on posts.
 
-Easier access to poll voting information from topic lists.
-
-- Clicking the vote counter in recent topic lists opens NodeBB's original voting modal for the first post in the topic.
-- A list view is also available, as described below.
-
----
+- Click the upvote count in topic lists to open NodeBB's native voting modal.
+- View the users who upvoted the topic's first post.
+- Use NodeBB's original voting interface rather than a separate voting system.
 
 ## User Interface
 
-The data interface is designed to be convenient, responsive, and naturally integrated into the forum.
+Topic Data provides two display modes:
 
-### Two Display Modes
+### Avatar View
 
-Users can switch between two display modes:
+Display users as avatars in a compact layout.
 
-- **Avatar View** — A circular layout displaying user avatars.
-- **List View** — A detailed list of users.
+### List View
 
-The selected display preference is saved in the browser and applies to the other data panels as well.
+Display users in a detailed list.
 
-### Search and Navigation
+Additional interface features include:
 
-- Search for users by username.
-- Gradually load lists in batches of up to 100 users.
-- Load additional users when needed.
-- Display NodeBB user cards when hovering over an avatar.
+- Switch between avatar and list views.
+- Save the selected display preference in the browser.
+- Search for users by name.
+- Load results in batches of up to 100 users.
+- Display user cards on hover.
+- Support configurable CSS selectors for topic counters.
 
-### Theme Compatibility
+## Privacy and Permissions
 
-The plugin automatically detects topic counters and attaches the relevant actions to them.
+The plugin includes several privacy and access controls.
 
-If a theme uses a different HTML structure, the selectors used to identify the counters can be customized through the plugin settings using CSS selectors.
+- Allow users to hide themselves from viewer and follower lists.
+- Support NodeBB's invisible user behavior for viewer information.
+- Configure visibility permissions by user group.
+- Configure access according to category and group restrictions.
+- Choose whether hidden users are omitted or represented by placeholders.
+- Allow administrators to view hidden entries according to the configured permissions.
 
----
+Guest tracking uses a hash derived from the visitor's IP address and User-Agent. The original IP address is not stored by this tracking mechanism.
 
-## Privacy & Permissions
+Bot filtering is performed using User-Agent information.
 
-The plugin includes privacy and access-control settings that allow administrators to control what information is displayed to users.
+## Administration
 
-### Hide Yourself
-
-Users can be given the option to hide themselves from the viewers or followers lists.
-
-- The option can be enabled for all registered users or selected user groups.
-- The privacy setting is available in the user's account settings.
-- Depending on the list type and configuration, hidden users can either appear as placeholders or be omitted entirely.
-
-### Invisible Users in NodeBB
-
-The plugin also takes NodeBB's Invisible status into account.
-
-Administrators can configure whether Invisible users appear in the viewers list. Administrators can see hidden users according to the plugin's settings.
-
-### Visibility Permissions
-
-Permissions can be configured separately for each data type:
-
-- Which categories the list is available in.
-- Which user groups can view the list.
-- Which groups are excluded from view tracking.
-- Which users can use the self-hiding option.
-
-### Guest Privacy
-
-To prevent duplicate guest visit counts, the plugin uses a hash generated from the IP address and User-Agent string.
-
-- The actual IP address is not stored in the plugin's data.
-- The hash is used to recognize returning guests within the relevant time window.
-- The hash is retained only for the period required by the counting mechanism.
-- Bots are filtered based on their User-Agent.
-
----
-
-## Admin Control Panel
-
-A central administration interface provides control over the plugin's features and allows administrators to customize them for their forum.
+The administration panel provides configuration options for the plugin.
 
 ### General Settings
 
-- Enable or disable opening the poll voting modal from topic lists.
-- Enable optional in-memory caching for lists.
-- Configure the cache duration.
+Configure the plugin's general behavior and permissions.
 
-### Viewers Panel Settings
+### Viewer Settings
 
-- Enable or disable the viewers list.
-- Select the categories and user groups in which the list is available.
-- Exclude specific groups from view tracking.
-- Enable or disable guest tracking.
-- Configure the retention period for viewing data.
-- Set the maximum number of viewers stored and displayed for each topic.
-- Configure how hidden and Invisible users are displayed.
+Configure viewer tracking, visibility, retention, excluded groups, and maximum records.
 
-The default maximum is 5,000 viewers per topic, and it can be increased to 100,000.
+### Follower Settings
 
-### Followers Panel Settings
+Configure follower list visibility, privacy, and display behavior.
 
-- Enable or disable the list.
-- Select permitted categories and user groups.
-- Configure which groups can use the self-hiding option.
+### Author Settings
 
-### Authors Panel Settings
+Configure author list visibility and display behavior.
 
-- Enable or disable the list.
-- Restrict data visibility by categories and user groups.
+### Cache
 
-### Cache Settings
+Optional caching is available and disabled by default.
 
-- Caching is disabled by default.
-- Configure the cache duration.
-- Set a value between 5 and 600 seconds.
-
-When caching is enabled, there may be a short delay before displayed lists reflect the latest data.
-
----
+The cache duration can be configured between 5 and 600 seconds.
 
 ## Historical Data Import
 
-The plugin includes a tool for importing existing read-tracking data from NodeBB.
+The plugin can import some historical reading information from NodeBB's existing read tracking data.
 
-This makes it possible to recover some historical viewing information for activity that took place before the plugin was installed.
+Important limitations:
 
-The import runs in the background and includes:
-
-- Scanning existing NodeBB read-tracking data.
-- Adding historical viewing data to the plugin's database.
-- Displaying import progress.
-- Avoiding overwriting newer data.
-- Respecting groups excluded from view tracking.
-
-**Important:** The import is partial. NodeBB stores the most recent read time for each registered user and topic, rather than a complete history of every visit. Therefore, the import cannot reconstruct the actual number of visits and does not include guest data.
-
----
+- The import is partial and depends on the historical data available in NodeBB.
+- It imports the last known read time for registered users and topics.
+- It does not reconstruct actual visit counts.
+- It does not import guest viewing history.
+- Existing newer tracking information is not overwritten.
+- Excluded user groups are respected.
+- The import runs in the background and provides progress information.
 
 ## Additional Tools
 
 ### CSV Export
 
-Export a topic's data list to a CSV file through the Admin Control Panel.
+Export viewer information to a CSV file.
 
-The export also includes hidden users, with their status indicated in a dedicated column.
+The export includes hidden users, with a separate indication of their visibility status.
 
 ### Data Cleanup
 
-- Delete viewing data for a specific topic.
-- Remove a specific user's viewing data.
-- Delete all viewing data collected by the plugin.
+Administrative tools are available for cleaning up stored tracking data.
 
-**Warning:** Deletion operations cannot be undone. Use them with care.
+### User Deletion Cleanup
 
-When a user is deleted from NodeBB, the plugin also removes the associated viewing and privacy data.
+Tracking information associated with deleted users is cleaned up asynchronously.
 
----
+## Technical Information
 
-## Technical Details
+- Plugin name: nodebb-plugin-topic-data
+- Current version: 0.2.0
+- License: MIT
+- NodeBB compatibility: 3.6.0 and later
+- Languages: English and Hebrew
 
-- Built on NodeBB's database abstraction layer.
-- Follows the NodeBB plugin architecture.
-- Stores viewing data using dedicated data structures.
-- Supports gradual loading of lists.
-- Provides user search through the plugin's data layer.
-- Optional in-memory caching to reduce repeated data access.
-- Automatic cleanup of old viewing data according to the configured retention period.
-- Supports separate language files.
-
-### Supported Languages
-
-- English
-- Hebrew
-
----
-
-## Notes
-
-- New viewing data is collected from the moment the plugin is enabled.
-- Long-term data retention may increase database storage usage.
-- Enabling caching may cause a short delay before lists are updated.
-- The plugin's viewing data is not identical to NodeBB's original read-tracking data.
-
----
+The plugin uses NodeBB's database abstraction rather than relying directly on a specific database implementation.
 
 ## Installation
 
-### Install Directly from GitHub
+### Install directly from GitHub
 
 From your NodeBB installation directory, run:
 
@@ -237,29 +161,22 @@ From your NodeBB installation directory, run:
 npm install github:hershaleh/nodebb-plugin-topic-data
 ```
 
-After installation:
-
-1. Rebuild NodeBB.
-2. Open the Admin Control Panel.
-3. Find and activate **Topic Data** in the plugins section.
-4. Configure the plugin settings.
+After installation, activate the plugin through the NodeBB administration panel and configure its settings.
 
 ### Install from npm
 
-Once the package is published to npm, it can also be installed using:
+Once the package is published on npm, it can be installed using:
 
 ```bash
 npm install nodebb-plugin-topic-data
 ```
 
-Then rebuild NodeBB and activate the plugin through the Admin Control Panel.
-
 ### Development Installation
 
-For local development, the plugin can also be linked using `npm link`.
+For local development, you can use npm link to connect a local copy of the plugin to your NodeBB installation.
 
----
+## License
 
-## 📄 License
+This project is licensed under the MIT License.
 
-MIT License
+See the LICENSE file for the full license text.
