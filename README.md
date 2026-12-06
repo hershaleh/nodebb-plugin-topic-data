@@ -2,7 +2,7 @@
 
 Advanced topic activity data for NodeBB.
 
-Topic Data is a plugin that adds detailed activity information to NodeBB topics. It allows users and administrators to see who viewed a topic, who follows it, who contributed to it, and provides improved access to post upvote information.
+Topic Data adds detailed activity information to NodeBB topics. It allows users and administrators to see who viewed a topic, who follows it, who contributed to it, and who upvoted the topic's first post.
 
 ## Features
 
@@ -10,15 +10,17 @@ Topic Data is a plugin that adds detailed activity information to NodeBB topics.
 
 See who has viewed a topic.
 
-- View a list of users who visited a topic.
+- View a list of registered users who visited a topic.
 - Display the viewer count on topic pages and topic lists.
-- Show the number of visits made by each user.
+- Show the recorded number of visits for each user.
 - Display each user's most recent visit.
-- Track guests separately from registered users.
-- Prevent repeated visits from being counted within NodeBB's configured view tracking interval.
+- Track guest visits separately from registered users.
+- Avoid counting repeated guest visits within the deduplication period.
 - Configure visibility by category and user group.
 - Exclude selected user groups from tracking.
-- Configure data retention and maximum viewer records.
+- Configure data retention and the maximum number of viewer records.
+
+Guest visits are counted separately. Guest identities are not displayed as named users.
 
 ### Topic Followers
 
@@ -26,10 +28,10 @@ See who follows a topic.
 
 - Display a list of users following a topic.
 - Show user information and profile details.
-- Configure visibility and privacy options.
-- Allow users to hide themselves from the list.
-- Support hidden entries and placeholders.
-- Configure access permissions.
+- Configure visibility and access permissions.
+- Allow eligible users to hide themselves from the list.
+- Represent hidden followers with placeholders.
+- Configure category and group restrictions.
 - Disabled by default.
 
 ### Topic Authors
@@ -37,21 +39,21 @@ See who follows a topic.
 See who has contributed to a topic.
 
 - Display a list of users who posted in the topic.
-- Show the number of posts written by each user.
+- Show the number of posts written by each author.
 - Sort authors alphabetically.
 - Configure visibility by category and user group.
 
 ### Post Upvotes
 
-Improved access to information about positive votes on posts.
+Access information about positive votes on the first post of a topic.
 
-- Click the upvote count in topic lists to open NodeBB's native voting modal.
+- Click the upvote count in supported topic lists to open NodeBB's native voting modal.
 - View the users who upvoted the topic's first post.
-- Use NodeBB's original voting interface rather than a separate voting system.
+- Use NodeBB's original voting interface. The plugin does not introduce a separate voting system.
 
 ## User Interface
 
-Topic Data provides two display modes:
+Topic Data provides two display modes for its user lists.
 
 ### Avatar View
 
@@ -72,22 +74,22 @@ Additional interface features include:
 
 ## Privacy and Permissions
 
-The plugin includes several privacy and access controls.
+The plugin includes privacy and access controls for viewer and follower information.
 
-- Allow users to hide themselves from viewer and follower lists.
-- Support NodeBB's invisible user behavior for viewer information.
+- Allow eligible users to hide themselves from viewer and follower lists.
+- Respect NodeBB's invisible user status when displaying viewer information, according to the configured behavior.
 - Configure visibility permissions by user group.
 - Configure access according to category and group restrictions.
-- Choose whether hidden users are omitted or represented by placeholders.
-- Allow administrators to view hidden entries according to the configured permissions.
+- Choose whether hidden viewers are omitted or represented by placeholders.
+- Administrators can see hidden entries marked as hidden.
 
-Guest tracking uses a hash derived from the visitor's IP address and User-Agent. The original IP address is not stored by this tracking mechanism.
+Guest tracking uses a hash derived from the visitor's IP address, User-Agent, and the forum secret. The original IP address is not stored by this tracking mechanism. Guest fingerprints are used for visit deduplication and are periodically cleaned up.
 
-Bot filtering is performed using User-Agent information.
+Basic bot filtering is performed using User-Agent information.
 
 ## Administration
 
-The administration panel provides configuration options for the plugin.
+The administration page provides configuration options for the plugin.
 
 ### General Settings
 
@@ -95,30 +97,30 @@ Configure the plugin's general behavior and permissions.
 
 ### Viewer Settings
 
-Configure viewer tracking, visibility, retention, excluded groups, and maximum records.
+Configure viewer tracking, guest counting, visibility, retention, excluded groups, and the maximum number of records.
 
 ### Follower Settings
 
-Configure follower list visibility, privacy, and display behavior.
+Configure follower list visibility, privacy, category and group restrictions, and display behavior.
 
 ### Author Settings
 
-Configure author list visibility and display behavior.
+Configure author list visibility, category and group restrictions, and display behavior.
 
 ### Cache
 
-Optional caching is available and disabled by default.
+Optional in-memory caching is available and disabled by default.
 
 The cache duration can be configured between 5 and 600 seconds.
 
 ## Historical Data Import
 
-The plugin can import some historical reading information from NodeBB's existing read tracking data.
+The plugin can import some historical reading information from NodeBB's existing read-tracking data.
 
 Important limitations:
 
 - The import is partial and depends on the historical data available in NodeBB.
-- It imports the last known read time for registered users and topics.
+- It imports the last recorded read time for registered users and existing topics.
 - It does not reconstruct actual visit counts.
 - It does not import guest viewing history.
 - Existing newer tracking information is not overwritten.
@@ -129,54 +131,76 @@ Important limitations:
 
 ### CSV Export
 
-Export viewer information to a CSV file.
+Administrators can export viewer, follower, and author information for a topic to CSV.
 
-The export includes hidden users, with a separate indication of their visibility status.
+The export includes hidden users, with a separate indication of their visibility status where applicable.
 
 ### Data Cleanup
 
-Administrative tools are available for cleaning up stored tracking data.
+Administrative tools are available for clearing stored tracking data by topic, user, or across all topics.
 
 ### User Deletion Cleanup
 
-Tracking information associated with deleted users is cleaned up asynchronously.
+Tracking information associated with deleted users is cleaned up in the background.
 
 ## Technical Information
 
-- Plugin name: nodebb-plugin-topic-data
+- Package name: nodebb-plugin-topic-data
 - Current version: 0.2.0
 - License: MIT
-- NodeBB compatibility: 3.6.0 and later
+- Declared NodeBB compatibility: 3.6.0 and later
 - Languages: English and Hebrew
 
 The plugin uses NodeBB's database abstraction rather than relying directly on a specific database implementation.
 
 ## Installation
 
-### Install directly from GitHub
-
-From your NodeBB installation directory, run:
-
-```bash
-npm install github:hershaleh/nodebb-plugin-topic-data
-```
-
-After installation, activate the plugin through the NodeBB administration panel and configure its settings.
+Run installation commands from your NodeBB installation directory.
 
 ### Install from npm
-
-Once the package is published on npm, it can be installed using:
 
 ```bash
 npm install nodebb-plugin-topic-data
 ```
 
+After installation, activate Topic Data in the NodeBB administration panel, build NodeBB, and restart your NodeBB process.
+
+### Install directly from GitHub
+
+```bash
+npm install github:hershaleh/nodebb-plugin-topic-data
+```
+
+After installation, activate Topic Data in the NodeBB administration panel, build NodeBB, and restart your NodeBB process.
+
+### Install through the NodeBB administration panel
+
+When the package is listed in the NodeBB Plugin Manager, it can be found under the administration panel's plugin management page. Install and activate it there, then build and restart NodeBB as required.
+
 ### Development Installation
 
-For local development, you can use npm link to connect a local copy of the plugin to your NodeBB installation.
+For local development, use `npm link` to connect a local copy of the plugin to your NodeBB installation.
+
+From the plugin directory:
+
+```bash
+npm link
+```
+
+From the NodeBB installation directory:
+
+```bash
+npm link nodebb-plugin-topic-data
+./nodebb build
+```
+
+The plugin can then be activated through the NodeBB administration panel.
+
+## Support
+
+- Report bugs and request features: https://github.com/hershaleh/nodebb-plugin-topic-data/issues
+- Source code: https://github.com/hershaleh/nodebb-plugin-topic-data
 
 ## License
 
-This project is licensed under the MIT License.
-
-See the LICENSE file for the full license text.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for the complete license text.
