@@ -1,0 +1,19 @@
+{
+	"name": "nodebb-plugin-topic-data",
+	"version": "0.2.0",
+	"description": "Topic data lists for NodeBB: who viewed a topic, who follows it, who posted in it, and votes of the first post, with access rules and privacy controls.",
+	"main": "library.js",
+	"keywords": [
+		"nodebb",
+		"plugin",
+		"topic",
+		"views",
+		"viewers",
+		"followers",
+		"authors"
+	],
+	"license": "MIT",
+	"nbbpm": {
+		"compatibility": ">=3.6.0"
+	}
+}
